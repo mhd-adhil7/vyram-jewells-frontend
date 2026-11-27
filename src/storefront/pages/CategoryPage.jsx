@@ -3,7 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
 import { useProductCatalog } from '../context/ProductCatalogContext';
-import { categoryLabels } from '../data/catalog';
+import { categoryLabels, isRentalCategorySlug, normalizeCategorySlug } from '../data/catalog';
 import necklacesImg from '../../assets/Necklaces.jpg';
 import banglesImg from '../../assets/bangles.jpg';
 import earringsImg from '../../assets/earing.jpg';
@@ -67,15 +67,24 @@ const CategoryPage = () => {
     setIsQuickViewOpen(false);
   }, []);
 
+  const isRentalSlug = isRentalCategorySlug(categorySlug);
+
   const isCategoryValid = useMemo(() => {
     if (isLoading) return true;
+    if (isRentalSlug) return false;
     const lowerSlug = categorySlug.toLowerCase();
-    const standardKeys = Object.keys(categoryLabels).map(k => k.toLowerCase());
+    const standardKeys = Object.keys(categoryLabels)
+      .filter((k) => !isRentalCategorySlug(k))
+      .map((k) => k.toLowerCase());
     return (
       standardKeys.includes(lowerSlug) ||
-      products.some((p) => normalizeCategory(p.category) === normalizeCategory(categorySlug))
+      products.some(
+        (p) =>
+          !isRentalCategorySlug(p.category) &&
+          normalizeCategory(p.category) === normalizeCategory(categorySlug)
+      )
     );
-  }, [products, categorySlug, isLoading]);
+  }, [products, categorySlug, isLoading, isRentalSlug]);
 
   const categoryLabel = useMemo(() => {
     const matchedProduct = products.find((p) => normalizeCategory(p.category) === normalizeCategory(categorySlug));
@@ -96,8 +105,13 @@ const CategoryPage = () => {
   }, [categorySlug, categoryLabel]);
 
   const categoryProducts = useMemo(() => {
-    return products.filter((product) => normalizeCategory(product.category) === normalizeCategory(categorySlug));
-  }, [products, categorySlug]);
+    if (isRentalSlug) return [];
+    return products.filter(
+      (product) =>
+        !isRentalCategorySlug(product.category) &&
+        normalizeCategory(product.category) === normalizeCategory(categorySlug)
+    );
+  }, [products, categorySlug, isRentalSlug]);
 
   const isBridalSlug = categorySlug === 'bridal' || categorySlug === 'bridal-sets';
 
@@ -120,6 +134,10 @@ const CategoryPage = () => {
       return prodCol === targetCol;
     });
   }, [categoryProducts, isBridalSlug, selectedCollection]);
+
+  if (isRentalSlug) {
+    return <Navigate to={`/bridal/${normalizeCategorySlug(categorySlug)}`} replace />;
+  }
 
   if (!isLoading && !isCategoryValid) {
     return <Navigate to="/collections" replace />;

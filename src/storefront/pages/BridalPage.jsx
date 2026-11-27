@@ -1,19 +1,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import keralaBridalImg from '../../assets/bridal/Kerala bridal.jpg';
-import antiqueBrideImg from '../../assets/bridal/Antique bride.jpg';
-import trendingImg from '../../assets/bridal/Trending.jpg';
-import budgetFriendlyImg from '../../assets/bridal/Budget friendly.jpg';
-import premiumSetsImg from '../../assets/bridal/Premium sets.jpg';
+import { rentalBridalCategories } from '../data/catalog';
 import bridalHero from '../../assets/bridal-hero.jpg';
-
-const bridalCategories = [
-  { name: 'Kerala Bridal Collection', image: keralaBridalImg, slug: 'kerala' },
-  { name: 'Antique Bridal Collection', image: antiqueBrideImg, slug: 'antique' },
-  { name: 'Trending Bridal Collection', image: trendingImg, slug: 'trending' },
-  { name: 'Budget Friendly Collection', image: budgetFriendlyImg, slug: 'budget' },
-  { name: 'Premium Sets Collection', image: premiumSetsImg, slug: 'premium' }
-];
 
 const BridalPage = () => {
   useEffect(() => {
@@ -49,7 +37,7 @@ const BridalPage = () => {
         </div>
 
         <div className="collections-grid">
-          {bridalCategories.map((cat, index) => {
+          {rentalBridalCategories.map((cat, index) => {
             return (
               <Link
                 key={cat.slug}

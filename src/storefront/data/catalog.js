@@ -1,6 +1,17 @@
 import keralaBridalImg from '../../assets/bridal/Kerala bridal.jpg';
 import antiqueBrideImg from '../../assets/bridal/Antique bride.jpg';
 import trendingImg from '../../assets/bridal/Trending.jpg';
+import budgetFriendlyImg from '../../assets/bridal/Budget friendly.jpg';
+import premiumSetsImg from '../../assets/bridal/Premium sets.jpg';
+import banglesImg from '../../assets/bangles.jpg';
+import earingImg from '../../assets/earing.jpg';
+import haramImg from '../../assets/haram.jpg';
+import bridalHeroImg from '../../assets/bridal-hero.jpg';
+import necklacesImg from '../../assets/Necklaces.jpg';
+import hairAccessoriesImg from '../../assets/Hair accessories.jpg';
+import ringsImg from '../../assets/Rings.jpg';
+import hipChainsImg from '../../assets/Hip chain.jpg';
+import vyramHeroImg from '../../assets/vyramheroimgae.jpeg';
 
 export const defaultProductImage = '/assets/product-default.png';
 
@@ -195,15 +206,123 @@ export const categoryLabels = {
 
 export const collectionFilters = Object.keys(categoryLabels);
 
+/** Category slugs belonging exclusively to Rental Bridal Collections. */
+export const RENTAL_CATEGORY_SLUGS = ['bangles', 'tikkas', 'hip-chains'];
+
+/** Normalizes a category label or slug into a lowercase hyphenated slug. */
+export const normalizeCategorySlug = (value) =>
+  String(value || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-')
+    .replace(/[^a-z0-9-]/g, '');
+
+/** Returns true if the given category name or slug belongs exclusively to rental bridal collections. */
+export const isRentalCategorySlug = (value) =>
+  RENTAL_CATEGORY_SLUGS.includes(normalizeCategorySlug(value));
+
+/** Extracts unique purchase-only categories from catalog products. */
+export const getPurchaseCategories = (catalogProducts) => {
+  const unique = [];
+  const seen = new Set();
+
+  (catalogProducts || []).forEach((product) => {
+    if (!product?.category) return;
+    const cat = product.category.trim();
+    const slug = product.categorySlug || normalizeCategorySlug(cat);
+    if (isRentalCategorySlug(slug) || isRentalCategorySlug(cat)) return;
+
+    const lower = cat.toLowerCase();
+    if (!seen.has(lower)) {
+      seen.add(lower);
+      unique.push({ slug, label: cat });
+    }
+  });
+
+  return unique;
+};
+
+export const collectionImages = {
+  'necklaces': necklacesImg,
+  'bangles': banglesImg,
+  'hair-accessories': hairAccessoriesImg,
+  'haram': haramImg,
+  'earrings': earingImg,
+  'rings': ringsImg,
+  'tikkas': bridalHeroImg,
+  'hip-chains': hipChainsImg,
+  'bridal': vyramHeroImg,
+  'bridal-sets': vyramHeroImg
+};
+
+/** Categories displayed under Rental Bridal Collections (bridal sets + rental-only categories). */
+export const rentalBridalCategories = [
+  { name: 'Kerala Bridal Collection', image: keralaBridalImg, slug: 'kerala' },
+  { name: 'Antique Bridal Collection', image: antiqueBrideImg, slug: 'antique' },
+  { name: 'Trending Bridal Collection', image: trendingImg, slug: 'trending' },
+  { name: 'Budget Friendly Collection', image: budgetFriendlyImg, slug: 'budget' },
+  { name: 'Premium Sets Collection', image: premiumSetsImg, slug: 'premium' },
+  { name: 'Bangles', image: banglesImg, slug: 'bangles' },
+  { name: 'Tikkas', image: bridalHeroImg, slug: 'tikkas' },
+  { name: 'Hip Chains', image: hipChainsImg, slug: 'hip-chains' }
+];
+
+/** Route details and filter configuration for Rental Bridal Collections pages. */
+export const bridalCollectionDetails = {
+  'kerala': {
+    name: 'Kerala Bridal Collection',
+    image: keralaBridalImg,
+    description: 'Traditional Kerala bridal jewellery, featuring classic motifs and timeless designs.'
+  },
+  'antique': {
+    name: 'Antique Bridal Collection',
+    image: antiqueBrideImg,
+    description: 'Heritage-inspired antique bridal sets crafted with exquisite detailing.'
+  },
+  'trending': {
+    name: 'Trending Bridal Collection',
+    image: trendingImg,
+    description: 'Modern, high-fashion bridal designs currently in trend.'
+  },
+  'budget': {
+    name: 'Budget Friendly Collection',
+    image: budgetFriendlyImg,
+    description: 'Affordable yet stunning bridal jewellery sets for your special day.'
+  },
+  'premium': {
+    name: 'Premium Sets Collection',
+    image: premiumSetsImg,
+    description: 'Exclusive and luxurious premium bridal sets for an opulent look.'
+  },
+  'bangles': {
+    name: 'Bangles',
+    image: banglesImg,
+    description: 'Intricately designed bangles to grace your wrists.',
+    filterMode: 'category',
+    categorySlug: 'bangles'
+  },
+  'tikkas': {
+    name: 'Tikkas',
+    image: bridalHeroImg,
+    description: 'Complete your traditional attire with our gorgeous maang tikkas.',
+    filterMode: 'category',
+    categorySlug: 'tikkas'
+  },
+  'hip-chains': {
+    name: 'Hip Chains',
+    image: hipChainsImg,
+    description: 'Stunning hip chains to complete your bridal and ethnic look.',
+    filterMode: 'category',
+    categorySlug: 'hip-chains'
+  }
+};
+
 export const homeCollectionItems = [
   'Necklaces',
   'Haram',
   'Earrings',
   'Ear Accessories',
-  'Tikkas',
   'Nose Pins',
-  'Bangles',
-  'Hip Chains',
   'Rings',
   'Hair Accessories',
   'Anklets',

@@ -82,14 +82,14 @@ const StoreLayout = () => {
             className="nav-pill page-transition-link"
             onClick={() => setMobileMenuOpen(false)}
           >
-            Trending Jewellery
+            PURCHASE
           </Link>
           <Link
             to="/bridal"
             className="nav-text page-transition-link"
             onClick={() => setMobileMenuOpen(false)}
           >
-            Bridal Collection
+            RENTAL BRIDAL COLLECTIONS
           </Link>
         </div>
 

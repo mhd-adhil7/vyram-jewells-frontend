@@ -79,7 +79,7 @@ const Footer = () => {
                 <Link to="/collections/earrings">Earrings</Link>
               </li>
               <li>
-                <Link to="/collections/bangles">Bangles</Link>
+                <Link to="/bridal/bangles">Bangles</Link>
               </li>
             </ul>
           </div>

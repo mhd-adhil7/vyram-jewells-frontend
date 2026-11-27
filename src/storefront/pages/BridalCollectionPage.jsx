@@ -3,39 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
 import { useProductCatalog } from '../context/ProductCatalogContext';
-import keralaBridalImg from '../../assets/bridal/Kerala bridal.jpg';
-import antiqueBrideImg from '../../assets/bridal/Antique bride.jpg';
-import trendingImg from '../../assets/bridal/Trending.jpg';
-import budgetFriendlyImg from '../../assets/bridal/Budget friendly.jpg';
-import premiumSetsImg from '../../assets/bridal/Premium sets.jpg';
-
-const collectionDetails = {
-  'kerala': {
-    name: 'Kerala Bridal Collection',
-    image: keralaBridalImg,
-    description: 'Traditional Kerala bridal jewellery, featuring classic motifs and timeless designs.'
-  },
-  'antique': {
-    name: 'Antique Bridal Collection',
-    image: antiqueBrideImg,
-    description: 'Heritage-inspired antique bridal sets crafted with exquisite detailing.'
-  },
-  'trending': {
-    name: 'Trending Bridal Collection',
-    image: trendingImg,
-    description: 'Modern, high-fashion bridal designs currently in trend.'
-  },
-  'budget': {
-    name: 'Budget Friendly Collection',
-    image: budgetFriendlyImg,
-    description: 'Affordable yet stunning bridal jewellery sets for your special day.'
-  },
-  'premium': {
-    name: 'Premium Sets Collection',
-    image: premiumSetsImg,
-    description: 'Exclusive and luxurious premium bridal sets for an opulent look.'
-  }
-};
+import {
+  bridalCollectionDetails,
+  isRentalCategorySlug,
+  normalizeCategorySlug
+} from '../data/catalog';
 
 const normalizeName = (name) => {
   return String(name || '')
@@ -70,7 +42,7 @@ const BridalCollectionPage = () => {
   }, []);
 
   const details = useMemo(() => {
-    return collectionDetails[collectionSlug.toLowerCase()] || {
+    return bridalCollectionDetails[collectionSlug.toLowerCase()] || {
       name: 'Bridal Collection',
       image: '/assets/bridal-default.png',
       description: 'Discover our exquisite range of bridal collections.'
@@ -78,6 +50,14 @@ const BridalCollectionPage = () => {
   }, [collectionSlug]);
 
   const filteredProducts = useMemo(() => {
+    if (details.filterMode === 'category') {
+      return products.filter(
+        (product) =>
+          isRentalCategorySlug(product.category) &&
+          normalizeCategorySlug(product.category) === details.categorySlug
+      );
+    }
+
     const targetCollectionNorm = normalizeName(details.name);
     return products.filter((product) => {
       // Must match category "Bridal Sets" (or "bridal")
@@ -89,7 +69,7 @@ const BridalCollectionPage = () => {
       const colNorm = normalizeName(product.collection);
       return colNorm === targetCollectionNorm;
     });
-  }, [products, details.name]);
+  }, [products, details]);
 
   let pageContent;
   if (isLoading) {

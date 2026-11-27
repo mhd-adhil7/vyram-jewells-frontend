@@ -3,64 +3,15 @@ import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import QuickViewModal from '../components/QuickViewModal';
 import { useProductCatalog } from '../context/ProductCatalogContext';
+import { collectionImages, getPurchaseCategories, rentalBridalCategories } from '../data/catalog';
 import vyramHeroImg from '../../assets/vyramheroimgae.jpeg';
-import banglesImg from '../../assets/bangles.jpg';
 import earingImg from '../../assets/earing.jpg';
-import haramImg from '../../assets/haram.jpg';
-import bridalHeroImg from '../../assets/bridal-hero.jpg';
 import necklacesImg from '../../assets/Necklaces.jpg';
-import hairAccessoriesImg from '../../assets/Hair accessories.jpg';
-import ringsImg from '../../assets/Rings.jpg';
-import hipChainsImg from '../../assets/Hip chain.jpg';
-import keralaBridalImg from '../../assets/bridal/Kerala bridal.jpg';
-import antiqueBrideImg from '../../assets/bridal/Antique bride.jpg';
-import trendingImg from '../../assets/bridal/Trending.jpg';
-import budgetFriendlyImg from '../../assets/bridal/Budget friendly.jpg';
-import premiumSetsImg from '../../assets/bridal/Premium sets.jpg';
-
-const bridalCategories = [
-  { name: 'Kerala Bridal Collection', image: keralaBridalImg, slug: 'kerala' },
-  { name: 'Antique Bridal Collection', image: antiqueBrideImg, slug: 'antique' },
-  { name: 'Trending Bridal Collection', image: trendingImg, slug: 'trending' },
-  { name: 'Budget Friendly Collection', image: budgetFriendlyImg, slug: 'budget' },
-  { name: 'Premium Sets Collection', image: premiumSetsImg, slug: 'premium' }
-];
-
-
-const collectionImages = {
-  'necklaces': necklacesImg,
-  'bangles': banglesImg,
-  'hair-accessories': hairAccessoriesImg,
-  'haram': haramImg,
-  'earrings': earingImg,
-  'rings': ringsImg,
-  'tikkas': bridalHeroImg,
-  'hip-chains': hipChainsImg,
-  'bridal': vyramHeroImg,
-  'bridal-sets': vyramHeroImg
-};
 
 const HomePage = () => {
   const { products } = useProductCatalog();
   
-  const categories = useMemo(() => {
-    const unique = [];
-    const seen = new Set();
-    products.forEach((product) => {
-      if (product.category) {
-        const cat = product.category.trim();
-        const lower = cat.toLowerCase();
-        if (!seen.has(lower)) {
-          seen.add(lower);
-          unique.push({
-            slug: product.categorySlug,
-            label: cat
-          });
-        }
-      }
-    });
-    return unique;
-  }, [products]);
+  const categories = useMemo(() => getPurchaseCategories(products), [products]);
 
   const newArrivals = products.slice(0, 10); // Show more items for carousel
   const carouselRef = useRef(null);
@@ -242,7 +193,7 @@ const HomePage = () => {
         </div>
 
         <div className="collections-grid">
-          {bridalCategories.map((cat, index) => {
+          {rentalBridalCategories.map((cat, index) => {
             return (
               <Link
                 key={cat.slug}
