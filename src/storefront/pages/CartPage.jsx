@@ -4,7 +4,7 @@ import { formatPrice } from '../data/catalog';
 import { useShop } from '../context/ShopContext';
 import { getThumbnailImage } from '../../utils/imagekit';
 
-const WHATSAPP_NUMBER = '919605272671';
+const WHATSAPP_NUMBER = '917907772671';
 
 const CartPage = () => {
   const { cartCount, cartItems, cartSubtotal, removeFromCart, setCartQuantity } = useShop();

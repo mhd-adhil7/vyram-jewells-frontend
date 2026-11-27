@@ -57,7 +57,7 @@ const Footer = () => {
               <a href="https://www.instagram.com/vyram_jewells_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <i className="fa-brands fa-instagram"></i>
               </a>
-              <a href="https://wa.me/919605272671" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <a href="https://wa.me/917907772671" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                 <i className="fa-brands fa-whatsapp"></i>
               </a>
             </div>
@@ -102,7 +102,7 @@ const Footer = () => {
               </li>
               <li>
                 <i className="fa-brands fa-whatsapp"></i>
-                <a href="https://wa.me/919605272671" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a href="https://wa.me/917907772671" target="_blank" rel="noopener noreferrer">WhatsApp</a>
               </li>
               <li>
                 <i className="fa-brands fa-instagram"></i>

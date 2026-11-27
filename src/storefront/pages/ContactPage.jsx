@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import banglesImg from '../../assets/bangles.jpg';
 
-const WHATSAPP_NUMBER = '919605272671';
+const WHATSAPP_NUMBER = '917907772671';
 
 const ContactPage = () => {
   const [formData, setFormData] = useState({

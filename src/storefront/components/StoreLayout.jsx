@@ -213,7 +213,7 @@ const StoreLayout = () => {
         <a href="https://www.instagram.com/vyram_jewells_/" target="_blank" rel="noreferrer" className="social-icon" aria-label="Instagram">
           <i className="fa-brands fa-instagram"></i>
         </a>
-        <a href="https://wa.me/919605272671" target="_blank" rel="noreferrer" className="social-icon" aria-label="WhatsApp">
+        <a href="https://wa.me/917907772671" target="_blank" rel="noreferrer" className="social-icon" aria-label="WhatsApp">
           <i className="fa-brands fa-whatsapp"></i>
         </a>
         <a href="tel:+919605272671" className="social-icon" aria-label="Phone">
